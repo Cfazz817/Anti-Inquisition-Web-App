@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block head %}
+
+{% endblock %}
+
+{% block body %}
+<div class="header">
+    <h1>Anti-Inquisiton Web Application</h1>
+    <h3>
+        <b>Welcome to the Anti-Inquisition!</b> This site is powered by
+        <a href="https://www.python.org/">Python</a> through the use of the
+        <a href="https://flask.palletsprojects.com/en/stable/">Flask</a>
+        framework. Our mission is to provide digital resources for
+        intelligence and data gathering, sharing, visualization, and analysis
+        in relation to the Jesuit Power stucture. This site serves as an electronic
+        hub for working with jesidue in an sqlite database.
+    </h3>
+</div>
+
+<div class="content">
+    <h2>Flying Monkey Open Forum</h2>
+
+    <table>
+        <tr class="table_header">
+            <th>Post</th>
+            <th>Subject/Title</th>
+            <th>Post Author</th>
+            <th>Added</th>
+            <th>Actions</th>
+        </tr>
+        {% for post in posts %}
+            <tr class="posts">
+                <td class="content">{{ post.content }}</td>
+                <td class="subject">{{ post.title }}</td>
+                <td class="author">{{ post.handle }}</td>
+                <td class="date">{{ post.date_created.date() }}</td>
+                <td class="actions">
+                    <a href="">Delete</a>
+                    <br>
+                    <a href="">Update</a>
+                </td>
+            </tr>
+        {% endfor %}
+    </table>
+
+    <form action="/" method="post" title="Add Post" class="ForumForm" >
+        <label for="name"><b>Display handle/name:</b></label>
+        <input type="text" name="Author" id="name" class="FormField">
+
+        <label for="Title"><b>Subject/Title:</b></label>
+        <input type="text" name="Title" id="Title" class="FormField">
+
+        <label for="Message"><b>Message:</b></label>
+        <textarea name="Message" id="Message" class="FormTextArea"></textarea>
+
+        <input type="submit" name="submit" value="Post" class="FormField">
+    </form>
+</div>
+
+{% endblock %}

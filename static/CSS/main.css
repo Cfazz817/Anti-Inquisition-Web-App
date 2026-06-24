@@ -1,0 +1,73 @@
+body {
+    background-image: url("ishis.jpg");
+    color: rgb(245, 226, 12);
+    text-align: center;
+    margin: 8px;
+    font-family: 'Segoe UI', Tahoma, Geneva,
+        Verdana, sans-serif;
+
+}
+
+h1,
+h2 {
+    color: rgb(236, 202, 13);
+    background-color: rgb(120, 19, 19);
+}
+
+h3 {
+    background-color: rgb(193, 143, 78);
+    color: rgb(235, 235, 3);
+}
+
+.linkList {
+    background-color: rgb(193, 143, 78, .7);
+    color: rgb(235, 235, 3);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-align: left;
+}
+
+tr,
+th,
+td {
+    color: rgb(230, 226, 22);
+    background-color: rgb(193, 143, 78);
+    border: 1px solid black;
+    border-collapse: collapse;
+    text-align: center;
+    margin: 0 auto;
+    width: 60%;
+}
+
+.author {
+    font-weight: bold;
+}
+
+.subject {
+    font-weight: bolder;
+}
+
+.ForumForm {
+    color: rgb(253, 249, 25);
+    background-color: rgb(193, 143, 78, 0.70);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.FormField {
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+.FormTextArea {
+    margin: 0 auto;
+}
+
+ul,
+form {
+    background-color: rgba(13, 2, 2, 0.8);
+    background-blend-mode: color-dodge;
+    margin: 0 auto;
+    /* Centers the website */
+    padding: 20px;
+}

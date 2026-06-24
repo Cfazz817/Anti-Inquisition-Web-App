@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block head %}
+
+{% endblock %}
+
+{% block body %}
+<div class="header">
+    <h1>Anti-Inquisiton Web Application</h1>
+    <h3>
+        <b>Welcome to the Anti-Inquisition!</b> This site is powered by
+        <a href="https://www.python.org/">Python</a> through the use of the
+        <a href="https://flask.palletsprojects.com/en/stable/">Flask</a>
+        framework. Our mission is to provide digital resources for
+        intelligence and data gathering, sharing, visualization, and analysis
+        in relation to the Jesuit Power stucture. This site serves as an electronic
+        hub for working with jesidue in an sqlite database.
+    </h3>
+</div>
+
+<div class="content">
+    <h2>Jesidue Database</h2>
+
+    <ul>
+        {% for bio in bios %}
+            <li>
+                <h2>{{ bio.name }}:</h2>
+                <br>
+                <b>Born:</b> {{bio.date_of_birth}} in {{ bio.locale_of_origin }}
+                <br>
+                Status: {% if bio.alive %} Alive {% else %} Deceased {% endif %}
+                <br>
+                <h4>Religion:</h4> <br> {{ bio.religion | join('<br>') | safe }}
+                <br>
+                <br>
+                <h4>Education:</h4> <br> {{ bio.education | join('<br>') | safe }}
+                <br>
+                <br>
+                <h4>Occupations:</h4> <br> {{ bio.occupations | join('<br>') | safe }}
+                <br>
+                <br>
+                <h4>Locales of Operation:</h4> <br> {{ bio.locales_of_operation | join('<br>') | safe }}
+                <br>
+                <br>
+                <h4>Known For:</h4> <br> {{ bio.known_for | join('<br>') | safe }}
+                <br>
+                <br>
+                <h4>Orders/Knighthoods:</h4> <br> {{ bio.orders_knighthoods | join('<br>') | safe }}
+                <br>
+                <br>
+                <h4>Where's the Jesidue??:</h4> <br> {{ bio.jesidue_class_attributes | join('<br>') | safe }} 
+            </li>
+            <br>
+        {% endfor %}
+    </ul>
+
+    <form method="POST" action="/add_bio">
+        
+        <h3>Basic Intel</h3>
+        <label>Name:</label><br>
+        <input type="text" name="name" required><br><br>
+
+        <label>Date of Birth:</label><br>
+        <input type="text" name="date_of_birth"><br><br>
+
+        <label>Locale of Origin:</label><br>
+        <input type="text" name="locale_of_origin"><br><br>
+
+
+        <label>Currently Alive:</label>
+        <input type="checkbox" name="alive"><br><br>
+
+        <h3>Categorical Data (Separate multiple items with commas)</h3>
+        
+        <label>Education:</label><br>
+        <input type="text" name="education" placeholder="e.g. West Point, Harvard" style="width: 300px;"><br><br>
+
+        <label>Religion:</label><br>
+        <input type="text" name="religion" style="width: 300px;"><br><br>
+
+        <label>Locales of Operation:</label><br>
+        <input type="text" name="locales_of_operation" style="width: 300px;"><br><br>
+
+        <label>Occupations:</label><br>
+        <input type="text" name="occupations" style="width: 300px;"><br><br>
+
+        <label>Known For:</label><br>
+        <input type="text" name="known_for" style="width: 300px;"><br><br>
+
+        <label>Orders/knighthoods:</label><br>
+        <input type="text" name="orders_knighthoods" style="width: 300px;"><br><br>
+
+        <label>Jesidue Class Attributes(names of categories):</label><br>
+        <input type="text" name="jesidue_class_attributes" style="width: 300px;"><br><br>
+
+        <input type="submit" value="Upload to Database">
+    </form>
+</div>
+
+{% endblock %}
