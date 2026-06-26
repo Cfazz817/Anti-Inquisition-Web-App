@@ -1,6 +1,27 @@
+:root {
+    --bg-main: #121212;
+    /* Deep charcoal background */
+    --bg-secondary: rgb(54, 48, 67);
+    /* A background for Titles */
+    --title-back: rgb(123, 13, 13);
+    /* Slightly lighter for project cards */
+    --text-main: #46e716;
+    /* Off-white for readability */
+    --text-muted: #2f7d05;
+    /* Gray for secondary text */
+    --accent: rgb(214, 214, 13);
+    /* A sharp, terminal-style accent color */
+    --font-stack: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
 body {
-    background-image: url("ishis.jpg");
-    color: rgb(245, 226, 12);
+    background-color: var(--bg-main);
+    background-image: linear-gradient(rgba(18, 18, 18, 0.9), rgba(18, 18, 18, 0.9)), url('../CSS/ishis.jpg');
+    color: var(--text-main);
+    font-family: var(--font-stack);
+    line-height: 1.6;
+    padding: 20px;
     text-align: center;
     margin: 8px;
     font-family: 'Segoe UI', Tahoma, Geneva,
@@ -12,30 +33,39 @@ h1,
 h2 {
     color: rgb(236, 202, 13);
     background-color: rgb(120, 19, 19);
+    border-radius: 20px;
 }
 
 h3 {
-    background-color: rgb(193, 143, 78);
+    background-color: var(--bg-secondary);
     color: rgb(235, 235, 3);
-}
-
-.linkList {
-    background-color: rgb(193, 143, 78, .7);
-    color: rgb(235, 235, 3);
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    text-align: left;
+    border-radius: 20px;
 }
 
 tr,
 th,
 td {
     color: rgb(230, 226, 22);
-    background-color: rgb(193, 143, 78);
-    border: 1px solid black;
+    background-color: var(--bg-secondary);
+    border: 1px thin black;
     border-collapse: collapse;
     text-align: center;
     margin: 0 auto;
     width: 60%;
+    border-radius: 15px;
+}
+
+a {
+    color: #f1fd0d;
+    text-decoration: none;
+    font-weight: 800;
+
+}
+
+a:hover {
+    color: #7bf304;
+    font-size: 1.5em;
+    transition: 200ms;
 }
 
 .author {
@@ -43,12 +73,12 @@ td {
 }
 
 .subject {
-    font-weight: bolder;
+    font-weight: 900;
 }
 
 .ForumForm {
     color: rgb(253, 249, 25);
-    background-color: rgb(193, 143, 78, 0.70);
+    background-color: var(--bg-secondary);
     display: flex;
     flex-direction: column;
     gap: 5px;
@@ -65,9 +95,12 @@ td {
 
 ul,
 form {
-    background-color: rgba(13, 2, 2, 0.8);
+    color: var(--accent);
+    background-color: rgba(11, 1, 23, 0.569);
     background-blend-mode: color-dodge;
     margin: 0 auto;
     /* Centers the website */
     padding: 20px;
+    border-radius: 20px;
+    list-style-type: none;
 }

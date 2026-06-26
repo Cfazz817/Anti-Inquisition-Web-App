@@ -78,7 +78,7 @@ def briefbio():
         locales_list = [item.strip() for item in locales_raw.split(",") if item.strip()]
 
         jesidue_raw = request.form.get("jesidue_class_attributes", "")
-        jesidue_list = [item.strip() for item in locales_raw.split(",") if item.strip()]
+        jesidue_list = [item.strip() for item in jesidue_raw.split(",") if item.strip()]
 
         new_bio = BriefBiography(
             name=form_name,

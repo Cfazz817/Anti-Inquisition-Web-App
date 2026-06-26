@@ -30,25 +30,25 @@
                 <br>
                 Status: {% if bio.alive %} Alive {% else %} Deceased {% endif %}
                 <br>
-                <h4>Religion:</h4> <br> {{ bio.religion | join('<br>') | safe }}
+                <h4>Religion:</h4> {{ bio.religion | join('<br>') | safe }}
                 <br>
                 <br>
-                <h4>Education:</h4> <br> {{ bio.education | join('<br>') | safe }}
+                <h4>Education:</h4> {{ bio.education | join('<br>') | safe }}
                 <br>
                 <br>
-                <h4>Occupations:</h4> <br> {{ bio.occupations | join('<br>') | safe }}
+                <h4>Occupations:</h4> {{ bio.occupations | join('<br>') | safe }}
                 <br>
                 <br>
-                <h4>Locales of Operation:</h4> <br> {{ bio.locales_of_operation | join('<br>') | safe }}
+                <h4>Locales of Operation:</h4> {{ bio.locales_of_operation | join('<br>') | safe }}
                 <br>
                 <br>
-                <h4>Known For:</h4> <br> {{ bio.known_for | join('<br>') | safe }}
+                <h4>Known For:</h4> {{ bio.known_for | join('<br>') | safe }}
                 <br>
                 <br>
-                <h4>Orders/Knighthoods:</h4> <br> {{ bio.orders_knighthoods | join('<br>') | safe }}
+                <h4>Orders/Knighthoods:</h4> {{ bio.orders_knighthoods | join('<br>') | safe }}
                 <br>
                 <br>
-                <h4>Where's the Jesidue??:</h4> <br> {{ bio.jesidue_class_attributes | join('<br>') | safe }} 
+                <h4>Where's the Jesidue??:</h4> {{ bio.jesidue_class_attributes | join('<br>') | safe }} 
             </li>
             <br>
         {% endfor %}

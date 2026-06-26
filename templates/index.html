@@ -23,23 +23,17 @@
 
     <table>
         <tr class="table_header">
-            <th>Post</th>
             <th>Subject/Title</th>
+            <th>Post</th>
             <th>Post Author</th>
             <th>Added</th>
-            <th>Actions</th>
         </tr>
         {% for post in posts %}
             <tr class="posts">
-                <td class="content">{{ post.content }}</td>
                 <td class="subject">{{ post.title }}</td>
+                <td class="content">{{ post.content }}</td>
                 <td class="author">{{ post.handle }}</td>
                 <td class="date">{{ post.date_created.date() }}</td>
-                <td class="actions">
-                    <a href="">Delete</a>
-                    <br>
-                    <a href="">Update</a>
-                </td>
             </tr>
         {% endfor %}
     </table>
